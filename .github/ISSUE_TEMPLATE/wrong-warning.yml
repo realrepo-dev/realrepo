@@ -1,0 +1,23 @@
+name: Wrong warning
+description: realrepo warned about an honest project
+labels: [wrong-warning]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Which repo?
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did realrepo say?
+      description: Paste the reasons from the bar, the popup or the terminal.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it wrong?
+      description: For example, the project's official site links to this repo.

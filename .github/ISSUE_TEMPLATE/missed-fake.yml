@@ -1,0 +1,27 @@
+name: Missed fake
+description: realrepo found nothing wrong with a repo that looks fake
+labels: [missed-fake]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please also [report the repo to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam), who can take it down.
+        Do not attach the files it offers and do not paste its download links.
+  - type: input
+    id: repo
+    attributes:
+      label: Which repo?
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: input
+    id: original
+    attributes:
+      label: What does it imitate?
+      placeholder: The real project or product
+  - type: textarea
+    id: signs
+    attributes:
+      label: What gave it away?
+    validations:
+      required: true

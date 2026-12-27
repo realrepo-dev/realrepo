@@ -1,0 +1,4 @@
+{
+  "name": { "message": "realrepo: είναι αυτό το GitHub repo το αυθεντικό;" },
+  "description": { "message": "Σε προειδοποιεί στο GitHub όταν ένα repo μοιάζει με αντίγραφο ή ψεύτικη σελίδα λήψης και δείχνει το πιο γνωστό project." }
+}

@@ -1,0 +1,4 @@
+{
+  "name": { "message": "realrepo: is this GitHub repo the real one?" },
+  "description": { "message": "Warns you on GitHub when a repo looks like a copy or a fake download page, and shows the better-known project." }
+}
