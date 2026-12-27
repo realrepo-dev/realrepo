@@ -1,6 +1,6 @@
 {
   "name": "realrepo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check whether a GitHub repo is the real one before you download anything from it.",
   "type": "module",
   "bin": {

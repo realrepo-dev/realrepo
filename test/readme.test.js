@@ -43,6 +43,11 @@ test('disable-protection needs an actual instruction', () => {
   assert.equal(asksToDisableProtection('Never disable your antivirus.'), false);
   assert.equal(asksToDisableProtection('You do not need to disable Windows Defender'), false);
   assert.equal(asksToDisableProtection('Disable telemetry. Works with any antivirus'), false);
+  assert.equal(asksToDisableProtection('| Strong signs |\n| Asks you to turn off your antivirus | |'), false);
+  assert.equal(asksToDisableProtection('- Tells users to disable Windows Defender'), false);
+  assert.equal(asksToDisableProtection('Beware of repos that ask you to disable your antivirus.'), false);
+  assert.equal(asksToDisableProtection('The installer asks you to turn off your antivirus'), true);
+  assert.equal(asksToDisableProtection('- Asks you to turn off your antivirus\n\n1. Turn off your antivirus'), true);
 });
 test('archive password', () => {
   assert.equal(hasArchivePassword('Archive password: 2026'), true);
@@ -83,5 +88,15 @@ test('hostile input does not hang the patterns', () => {
       const ms = performance.now() - start;
       assert.ok(ms < 1500, `parser ${i} took ${Math.round(ms)} ms on ${JSON.stringify(piece)}`);
     });
+  }
+});
+test('our own README does not look like a trick', async () => {
+  const { readFile } = await import('node:fs/promises');
+  for (const name of ['README.md', 'README.el.md']) {
+    const text = await readFile(new URL(`../${name}`, import.meta.url), 'utf8');
+    assert.equal(asksToDisableProtection(text), false, name);
+    assert.equal(hasArchivePassword(text), false, name);
+    assert.deepEqual(findTypedBadges(text), [], name);
+    assert.deepEqual(findDownloads(text, { owner: 'realrepo-dev', repo: 'realrepo' }).outside, [], name);
   }
 });

@@ -86,11 +86,17 @@ export function findTypedBadges(readme) {
   return [...new Set(found)];
 }
 
+// "Asks you to turn off your antivirus" in a list of warning signs describes a trick.
+// "The installer asks you to turn off your antivirus" is still the trick itself.
+const DESCRIBED =
+  /(?:^|[|*+\-:,]|\b(?:that|which|who|attackers?|scammers?|malware))\s{0,5}(?:asks?|tells?|urges?|tricks?)\s(?:you|users?|people|victims?)\sto\s$/i;
+
 export function asksToDisableProtection(readme) {
   const re = /\b(?:disable|turn off|deactivate|switch off)\b[^.\n]{0,60}\b(?:anti-?virus|defender|real-?time protection|smartscreen)\b/gi;
   for (const m of readme.matchAll(re)) {
-    const before = readme.slice(Math.max(0, m.index - 30), m.index);
-    if (!/(?:\bnot|\bnever|n['’]t|\bwithout|\bno need to)\b[^.\n]*$/i.test(before)) return true;
+    const line = readme.slice(Math.max(0, m.index - 80), m.index).split('\n').at(-1);
+    const refused = /(?:\bnot|\bnever|n['’]t|\bwithout|\bno need to)\b[^.\n]*$/i.test(line.slice(-30));
+    if (!refused && !DESCRIBED.test(line)) return true;
   }
   return false;
 }
