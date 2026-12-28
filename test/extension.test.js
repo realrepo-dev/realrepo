@@ -25,6 +25,8 @@ const meta = {
   created_at: '2024-01-01T00:00:00Z', description: '', topics: [],
 };
 let listener;
+let installed;
+const opened = [];
 let calls;
 let respond;
 const badge = {};
@@ -34,12 +36,14 @@ const local = area();
 before(async () => {
   build(out);
   globalThis.chrome = {
-    runtime: { id: ID, onMessage: { addListener: (f) => (listener = f) } },
+    runtime: { id: ID, onMessage: { addListener: (f) => (listener = f) }, onInstalled: { addListener: (f) => (installed = f) } },
+    tabs: { create: async ({ url }) => void opened.push(url) },
     storage: { session, local }, i18n: { getUILanguage: () => 'en-US' },
     action: { setBadgeText: async ({ tabId, text }) => void (badge[tabId] = text), setBadgeBackgroundColor: async () => {} },
   };
   globalThis.fetch = async (url, init) => {
     calls.push(url);
+    assert.equal(init.credentials, 'omit');
     // Anything beyond these makes the browser send each request twice.
     assert.ok(Object.keys(init.headers).every((h) => h === 'accept'));
     return respond(url);
@@ -47,10 +51,11 @@ before(async () => {
   await import(pathToFileURL(join(out, 'background.js')));
 });
 after(() => rmSync(join(out, '..'), { recursive: true, force: true }));
-beforeEach(() => {
+beforeEach(async () => {
   calls = [];
   session.clear();
   local.clear();
+  await local.set({ agreed: true });
   respond = (url) => (url.includes('/search/') ? Response.json({ items: [{ ...meta }] }) : new Response('hello'));
 });
 const send = (message, sender = { id: ID, tab: { id: 7 } }) => new Promise((resolve) => listener(message, sender, resolve));
@@ -65,7 +70,7 @@ test('asks for nothing beyond storage and github.com pages', () => {
 });
 test('every file the extension names is in the build', () => {
   const m = json('manifest.json');
-  const html = [...read('popup.html').matchAll(/(?:src|href)="([^"]+)"/g)].map((x) => x[1]);
+  const html = ['popup.html', 'welcome.html'].flatMap((f) => [f, ...[...read(f).matchAll(/(?:src|href)="([^"]+)"/g)].map((x) => x[1])]);
   const imports = ['.', 'core'].flatMap((dir) =>
     readdirSync(join(out, dir)).filter((f) => f.endsWith('.js')).flatMap((f) =>
       [...read(join(dir, f)).matchAll(/from '(\.[^']+)'/g)].map((x) => join(dir, x[1]))));
@@ -80,7 +85,26 @@ test('store texts exist in both languages and fit the store limits', () => {
   }
 });
 test('nothing writes raw HTML into a page', () => {
-  for (const f of ['view.js', 'content.js', 'popup.js']) assert.doesNotMatch(read(f), /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
+  for (const f of ['view.js', 'content.js', 'popup.js', 'welcome.js']) assert.doesNotMatch(read(f), /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
+});
+
+test('sends nothing before the person agrees', async () => {
+  local.clear();
+  assert.equal((await send({ type: 'words' })).agreed, false);
+  assert.equal((await ask()).view, undefined);
+  assert.equal((await ask({ again: true })).view, undefined);
+  assert.equal(calls.length, 0);
+  await local.set({ agreed: true });
+  assert.equal((await send({ type: 'words' })).agreed, true);
+  assert.equal((await ask()).view.verdict, 'clear');
+});
+test('explains itself once, on install or on the first update', async () => {
+  local.clear();
+  await installed({ reason: 'chrome_update' });
+  assert.deepEqual(opened, []);
+  await installed({ reason: 'install' });
+  await installed({ reason: 'update' });
+  assert.deepEqual(opened, ['welcome.html']);
 });
 
 test('answers in the chosen language', async () => {

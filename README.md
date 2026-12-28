@@ -21,6 +21,8 @@ For Chrome, Edge, Brave and other Chromium browsers. It is not in the store yet,
 3. Choose **Load unpacked** and pick that folder.
 4. Reload any GitHub page that was already open.
 
+The first time, it tells you what it sends to GitHub and asks before it starts.
+
 When a repo looks off, a bar appears on top of its page. When nothing looks off, the page stays as it is, because a green light would promise more than this tool knows. The toolbar button always shows the full result.
 
 ## Terminal command
@@ -75,7 +77,9 @@ In the terminal, set `GITHUB_TOKEN` to raise the limits. It is sent only to `api
 
 It contacts only `api.github.com` and `raw.githubusercontent.com`. It never downloads or runs what it checks, never opens the outside links it finds, and collects nothing.
 
-The extension runs only on `github.com` and checks only public repos. It keeps up to 200 results in memory so it does not ask GitHub again, and they are gone when you close the browser.
+The extension runs only on `github.com` and checks only public repos. It keeps up to 200 results in memory so it does not ask GitHub again, and they are gone when you close the browser. See the [privacy policy](PRIVACY.md).
+
+realrepo is an independent project. It is not made by, or connected to, GitHub.
 
 ## Contributing
 

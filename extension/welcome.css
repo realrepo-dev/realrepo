@@ -1,0 +1,5 @@
+/* On top of popup.css, for the full page that opens once after installing. */
+body { width: auto; max-width: 640px; margin: 7vh auto; padding: 0 24px; font-size: 17px; }
+img { display: block; margin: 0 0 12px -8px; }
+main .title { font-size: 28px; }
+footer { margin-top: 28px; font-size: 14px; }

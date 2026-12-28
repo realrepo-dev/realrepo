@@ -1,17 +1,28 @@
 // Shows the full result for the repo in the current tab, including clean ones.
 
-const { el, details } = globalThis.realrepoView;
+const { el, details, consent } = globalThis.realrepoView;
 const $ = (id) => document.getElementById(id);
 const main = $('main');
 const again = $('again');
 const send = (message) => chrome.runtime.sendMessage(message);
 
 async function show(force = false) {
-  const { lang, ui } = await send({ type: 'words' });
+  const { lang, ui, agreed } = await send({ type: 'words' });
   document.documentElement.lang = lang;
   $('lang').value = lang;
   $('language').textContent = ui.language;
   again.textContent = ui.again;
+
+  if (!agreed) {
+    again.hidden = true;
+    main.replaceChildren(...consent(ui, {
+      agree: async () => {
+        await chrome.storage.local.set({ agreed: true });
+        show();
+      },
+    }));
+    return;
+  }
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   // Tabs without our page script (other sites, or opened before installing) do not answer.

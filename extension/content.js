@@ -110,7 +110,7 @@
   });
   chrome.storage.onChanged.addListener((changes, area) => {
     const repo = repoOnPage();
-    if (area === 'local' && changes.lang && repo) ask(repo);
+    if (area === 'local' && (changes.lang || changes.agreed) && repo) ask(repo);
   });
   document.addEventListener('visibilitychange', sync);
   setInterval(sync, 1000);

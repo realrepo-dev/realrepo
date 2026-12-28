@@ -56,6 +56,17 @@ export const messages = {
     extension: {
       close: 'Close', again: 'Check again', checking: 'Checking…', language: 'Language',
       noRepo: 'Open a public GitHub repo to check it. If one is already open, reload the page.', failed: 'Something went wrong. Try again.',
+      askTitle: 'Before realrepo starts checking',
+      askLead: 'To check a repo, realrepo has to ask GitHub about it.',
+      askPoints: [
+        'It uses: the name of the public repo you are looking at on github.com, and of its owner.',
+        'It sends them only to GitHub (api.github.com and raw.githubusercontent.com), to read public details of that repo and of projects with a similar name.',
+        'It keeps results in this browser’s memory until you close it, and your choices on this computer.',
+        'It ignores private repos and other sites. Nothing is sent to us, sold or shared.',
+      ],
+      agree: 'Agree and start', later: 'Not now', privacy: 'Privacy policy',
+      ready: 'realrepo is on', readyText: 'Open a public GitHub repo. A bar appears on top only when something looks off. The toolbar button always shows the full result. Reload GitHub pages that were already open.',
+      off: 'realrepo is off', offText: 'Nothing is sent and nothing is checked. To turn it on later, press the realrepo button in the toolbar.',
     },
     help: `realrepo: is this GitHub repo the real one?
 
@@ -128,6 +139,17 @@ It only reads text and metadata from GitHub. It never downloads or runs what it 
     extension: {
       close: 'Κλείσιμο', again: 'Νέος έλεγχος', checking: 'Γίνεται έλεγχος…', language: 'Γλώσσα',
       noRepo: 'Άνοιξε ένα δημόσιο GitHub repo για να το ελέγξεις. Αν είναι ήδη ανοιχτό, ανανέωσε τη σελίδα.', failed: 'Κάτι πήγε στραβά. Δοκίμασε ξανά.',
+      askTitle: 'Πριν ξεκινήσει το realrepo',
+      askLead: 'Για να ελέγξει ένα repo, το realrepo πρέπει να ρωτήσει το GitHub γι’ αυτό.',
+      askPoints: [
+        'Χρησιμοποιεί: το όνομα του δημόσιου repo που βλέπεις στο github.com και του ιδιοκτήτη του.',
+        'Τα στέλνει μόνο στο GitHub (api.github.com και raw.githubusercontent.com), για να διαβάσει δημόσια στοιχεία για το repo και για projects με παρόμοιο όνομα.',
+        'Κρατά τα αποτελέσματα στη μνήμη του browser μέχρι να τον κλείσεις, και τις επιλογές σου σε αυτόν τον υπολογιστή.',
+        'Αγνοεί τα ιδιωτικά repos και τις άλλες σελίδες. Δεν στέλνει τίποτα σε εμάς, δεν πουλά και δεν μοιράζεται δεδομένα.',
+      ],
+      agree: 'Συμφωνώ, ξεκίνα', later: 'Όχι τώρα', privacy: 'Πολιτική απορρήτου',
+      ready: 'Το realrepo ξεκίνησε', readyText: 'Άνοιξε ένα δημόσιο GitHub repo. Μια γραμμή εμφανίζεται στην κορυφή μόνο όταν κάτι δεν δείχνει σωστό. Το κουμπί της επέκτασης δείχνει πάντα όλο το αποτέλεσμα. Ανανέωσε όσες σελίδες GitHub ήταν ήδη ανοιχτές.',
+      off: 'Το realrepo είναι κλειστό', offText: 'Δεν στέλνει και δεν ελέγχει τίποτα. Για να το ανοίξεις αργότερα, πάτησε το κουμπί realrepo στη γραμμή εργαλείων.',
     },
     help: `realrepo: είναι αυτό το GitHub repo το αυθεντικό;
 

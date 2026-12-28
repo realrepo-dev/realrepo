@@ -2,6 +2,8 @@
 // Text from GitHub only ever goes in through textContent.
 
 globalThis.realrepoView = (() => {
+  const PRIVACY = 'https://github.com/realrepo-dev/realrepo/blob/main/PRIVACY.md';
+
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
     node.append(...children.filter(Boolean));
@@ -25,5 +27,21 @@ globalThis.realrepoView = (() => {
     ].filter(Boolean);
   }
 
-  return { el, link, details };
+  /** What is sent and where, with the button that allows it. */
+  function consent(ui, { agree, later }) {
+    const button = (text, className, action) => {
+      const node = el('button', { type: 'button', className, textContent: text });
+      node.addEventListener('click', action);
+      return node;
+    };
+    return [
+      el('h1', { className: 'title', textContent: ui.askTitle }),
+      el('p', { textContent: ui.askLead }),
+      el('ul', {}, ...ui.askPoints.map((text) => el('li', { textContent: text }))),
+      el('p', { className: 'actions' }, button(ui.agree, 'main', agree), later && button(ui.later, '', later)),
+      el('p', { className: 'disclaimer' }, el('a', { href: PRIVACY, target: '_blank', rel: 'noreferrer', textContent: ui.privacy })),
+    ];
+  }
+
+  return { el, link, details, consent };
 })();

@@ -14,6 +14,18 @@ const BADGE = { warning: ['!', '#c62828'], caution: ['!', '#b45309'], namesake: 
 const client = createClient();
 const running = new Map();
 
+async function agreed() {
+  return (await chrome.storage.local.get('agreed')).agreed === true;
+}
+
+// Nothing is sent anywhere until the person has read what is sent and agreed.
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason !== 'install' && reason !== 'update') return;
+  if ((await chrome.storage.local.get('asked')).asked) return;
+  await chrome.storage.local.set({ asked: true });
+  await chrome.tabs.create({ url: 'welcome.html' });
+});
+
 async function language() {
   const { lang } = await chrome.storage.local.get('lang');
   return lang in messages ? lang : chrome.i18n.getUILanguage().startsWith('el') ? 'el' : 'en';
@@ -60,12 +72,13 @@ async function check({ owner, repo }, again) {
 async function answer(message, sender) {
   const lang = await language();
   const ui = { ...messages[lang].ui, ...messages[lang].extension };
-  if (message.type === 'words') return { lang, ui };
+  if (message.type === 'words') return { lang, ui, agreed: await agreed() };
   if (message.type === 'left') {
     if (sender.tab) await chrome.action.setBadgeText({ tabId: sender.tab.id, text: '' });
     return {};
   }
   if (message.type !== 'check') return {};
+  if (!(await agreed())) return { lang, ui };
 
   const target = parseTarget(`${message.owner}/${message.repo}`);
   const { result, error, resetAt } = await check(target, message.again === true);

@@ -23,7 +23,7 @@ export function createClient({ token = '', headers: extra = {}, fetch = globalTh
 
   async function request(url, headers) {
     try {
-      return await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
+      return await fetch(url, { headers, credentials: 'omit', signal: AbortSignal.timeout(timeoutMs) });
     } catch (err) {
       throw new GitHubError(/CERT|SIGNATURE|ISSUER/.test(err.cause?.code ?? '') ? 'certificate' : 'network');
     }
